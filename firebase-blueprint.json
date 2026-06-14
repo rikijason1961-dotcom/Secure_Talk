@@ -1,0 +1,97 @@
+{
+  "entities": {
+    "users": {
+      "title": "users",
+      "description": "User profile identity registry detailing display names, unique usernames, and registration emails.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Uniquely identifying firebase auth user reference string."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name selected by the user during signup onboarding."
+        },
+        "username": {
+          "type": "string",
+          "description": "Unique, lowercase alphanumeric username handle used for resolution."
+        },
+        "email": {
+          "type": "string",
+          "description": "Registered email account of the authentic user."
+        },
+        "blocked": {
+          "type": "object",
+          "description": "Key-value map listing blocked UID references."
+        }
+      },
+      "required": ["uid", "name", "username", "email"]
+    },
+    "usernames": {
+      "title": "usernames",
+      "description": "Unique username registry maps to resolve specific usernames back to their associated firebase UID handles.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Corresponding Firebase UID string."
+        }
+      },
+      "required": ["uid"]
+    },
+    "requests": {
+      "title": "requests",
+      "description": "Pending mutual connection requests mapped to the respective recipient path variable.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string" },
+        "senderUsername": { "type": "string" },
+        "senderName": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "accepted", "rejected"]
+        }
+      },
+      "required": ["senderUid", "senderUsername", "senderName", "status"]
+    },
+    "contacts": {
+      "title": "contacts",
+      "description": "Established mutual friends listing mapping UIDs together.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "username": { "type": "string" },
+        "name": { "type": "string" }
+      },
+      "required": ["uid", "username", "name"]
+    },
+    "messages": {
+      "title": "messages",
+      "description": "Direct thread text chat updates synchronized chronologically.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderUsername": { "type": "string" },
+        "text": { "type": "string" },
+        "timestamp": { "type": "number" }
+      },
+      "required": ["senderId", "senderUsername", "text", "timestamp"]
+    },
+    "callLogs": {
+      "title": "callLogs",
+      "description": "Permanent history logs of voice and video connection sessions.",
+      "type": "object",
+      "properties": {
+        "partnerId": { "type": "string" },
+        "partnerName": { "type": "string" },
+        "partnerUsername": { "type": "string" },
+        "type": { "type": "string", "enum": ["voice", "video"] },
+        "status": { "type": "string", "enum": ["answered", "received", "missed"] },
+        "duration": { "type": "number" },
+        "timestamp": { "type": "number" }
+      },
+      "required": ["partnerId", "partnerName", "partnerUsername", "type", "status", "duration", "timestamp"]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "SecureTalk",
+  "description": "A web-based video/voice calling and real-time messaging application using Firebase Realtime Database and WebRTC.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
